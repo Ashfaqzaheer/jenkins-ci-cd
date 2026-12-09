@@ -13,26 +13,39 @@ pipeline {
     stages {
         stage('Clone Repository') {
             steps {
-                git clone 
+                sh '''
+                    if [ ! -d "web-app/.git" ]; then
+                        git clone https://github.com/devShaik010/web-app.git
+                    else
+                        cd web-app
+                        git pull
+                    fi
+                '''
             }
         }
 
         stage('Docker Validation') {
             steps {
-                sh '''
-                    docker --version
-                    docker info
-                    test -f Dockerfile
-                '''
+                dir('web-app') {
+                    sh '''
+                        pwd
+                        ls -la
+                        docker --version
+                        docker info
+                        test -f Dockerfile
+                    '''
+                }
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh '''
-                    docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
-                    docker images ${IMAGE_NAME}
-                '''
+                dir('web-app') {
+                    sh '''
+                        docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
+                        docker images ${IMAGE_NAME}
+                    '''
+                }
             }
         }
     }
