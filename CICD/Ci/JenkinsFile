@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
+    environment {
+        IMAGE_NAME = 'linux-webapp'
+        IMAGE_TAG = 'v1'
+    }
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git clone 
+            }
+        }
+
+        stage('Docker Validation') {
+            steps {
+                sh '''
+                    docker --version
+                    docker info
+                    test -f Dockerfile
+                '''
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .
+                    docker images ${IMAGE_NAME}
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'CI Pipeline failed!'
+        }
+    }
+}
