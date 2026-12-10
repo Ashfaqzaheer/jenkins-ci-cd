@@ -1,41 +1,123 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>V1</title>
+    <title>Deployment Successful</title>
 
     <style>
-        body {
+        * {
             margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: #ffffff;
-            font-family: Arial, sans-serif;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        img {
-            width: 250px;
+        body {
+            min-height: 100vh;
+            background: #0b1120;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #a78bfa;
+            margin-bottom: 65px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 18px;
+            border: 1px solid #22543d;
+            background: #10271f;
+            color: #4ade80;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
         }
 
         h1 {
-            font-size: 32px;
+            font-size: clamp(35px, 6vw, 58px);
+            line-height: 1.2;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
         }
+
+        h1 span {
+            color: #a78bfa;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin: 0 auto 40px;
+        }
+
+        .divider {
+            width: 55px;
+            height: 3px;
+            background: #8b5cf6;
+            margin: 0 auto 30px;
+            border-radius: 10px;
+        }
+
+        .footer {
+            color: #64748b;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer span {
+            color: #a78bfa;
+        }
+
     </style>
 </head>
+
 <body>
 
-    <h1>V3</h1>
-    <h1>It is launched! - CI CD success</h1>
-    
-    <img src="https://media.tenor.com/S61VCO73mOAAAAAm/linux-tux.webp"
-         alt="Linux Tux">
-         <img src="https://pngimg.com/uploads/linux/linux_PNG19.png"
-         alt="Linux Tux">
-    
+    <main class="container">
+
+        <div class="logo">DEVOPS.</div>
+
+        <div class="status">
+            ● &nbsp; DEPLOYMENT SUCCESSFUL
+        </div>
+
+        <h1>
+            It is launched!<br>
+            <span>CI/CD Success.</span>
+        </h1>
+
+        <p class="description">
+            Your application has been successfully built
+            and deployed. Powered by automation,
+            delivered with confidence.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+            BUILT WITH <span>PRECISION</span> &nbsp;|&nbsp; 2026
+        </div>
+
+    </main>
 
 </body>
 </html>
